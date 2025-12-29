@@ -1,0 +1,150 @@
+﻿@{
+    ViewData["Title"] = "Sales Enquiry";
+}
+
+<h2 class="mb-3">Sales Enquiry</h2>
+<div class="d-flex justify-content-end mb-3">
+    <button class="btn btn-outline-danger" onclick="logout()">
+        Logout
+    </button>
+</div>
+
+<div class="card p-4 mb-4">
+
+    <!-- ===================== -->
+    <!-- Row 1 : From / To Date -->
+    <!-- ===================== -->
+    <div class="row mb-3">
+        <div class="col-md-3 me-4">
+            <label class="form-label">From Date</label>
+            <input type="date"
+                   id="fromDate"
+                   class="form-control" />
+        </div>
+
+        <div class="col-md-3">
+            <label class="form-label">To Date</label>
+            <input type="date"
+                   id="toDate"
+                   class="form-control" />
+        </div>
+    </div>
+
+    <!-- ===================== -->
+    <!-- Row 2 : Category / Region / Search -->
+    <!-- ===================== -->
+    <div class="row mb-3 align-items-end">
+        <div class="col-md-3 me-4">
+            <label class="form-label">Category</label>
+            <input type="text"
+                   id="category"
+                   class="form-control"
+                   placeholder="e.g. Electronics" />
+        </div>
+
+        <div class="col-md-3">
+            <label class="form-label">Region</label>
+            <input type="text"
+                   id="region"
+                   class="form-control"
+                   placeholder="e.g. East" />
+        </div>
+
+        <div class="col-md-2">
+            <button type="button"
+                    class="btn btn-primary w-100"
+                    onclick="loadSales()">
+                Search
+            </button>
+        </div>
+    </div>
+
+    <!-- ===================== -->
+    <!-- Row 3 : Generate Report / Group By -->
+    <!-- ===================== -->
+    <div class="row mb-3 align-items-center">
+        <div class="col-md-3 me-4">
+            <div class="form-check">
+                <input class="form-check-input"
+                       type="checkbox"
+                       id="generateReport"
+                       onchange="onGenerateReportToggle()" />
+                <label class="form-check-label"
+                       for="generateReport">
+                    Generate Report
+                </label>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <label class="form-label">Group By</label>
+            <select id="groupBy"
+                    class="form-select"
+                    disabled>
+                <option value="">-- Select --</option>
+                <option value="Category">Category</option>
+                <option value="Region">Region</option>
+                <option value="Product">Product</option>
+                <option value="Month">Month</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- ===================== -->
+    <!-- Row 4 : Export Buttons -->
+    <!-- ===================== -->
+    <div class="row">
+        <div class="col-md-2 me-3">
+            <button id="btnExportCsv"
+                    type="button"
+                    class="btn btn-success w-100"
+                    onclick="exportSales('Csv')"
+                    disabled>
+                Export CSV
+            </button>
+        </div>
+
+        <div class="col-md-2">
+            <button id="btnExportPdf"
+                    type="button"
+                    class="btn btn-danger w-100"
+                    onclick="exportSales('Pdf')"
+                    disabled>
+                Export PDF
+            </button>
+        </div>
+    </div>
+
+</div>
+
+<!-- ===================== -->
+<!-- Results Grid -->
+<!-- ===================== -->
+<table class="table table-bordered table-striped">
+    <thead class="table-light">
+        <tr>
+            <th>Date</th>
+            <th>Product</th>
+            <th>Category</th>
+            <th>Region</th>
+            <th class="text-end">Amount</th>
+        </tr>
+    </thead>
+    <tbody id="salesTable">
+        <tr>
+            <td colspan="5" class="text-center">
+                No data
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+@section Scripts {
+    <script>
+        // Protect page access
+        if (!localStorage.getItem("jwtToken")) {
+            window.location.href = "/Home/Login";
+        }
+    </script>
+    <script src="~/js/enquiry.js"></script>
+}
