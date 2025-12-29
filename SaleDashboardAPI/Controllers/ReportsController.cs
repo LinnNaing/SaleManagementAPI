@@ -83,7 +83,7 @@ namespace SaleDashboardApi.Controllers
                             : 0,
                         Count = salesList.Count,
 
-                        // 🔑 ALWAYS populate Items
+                        // ALWAYS populate Items
                         Items = salesList
                             .Select(s => new SaleItemDto
                             {
